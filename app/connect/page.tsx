@@ -117,7 +117,7 @@ function BottomSheet({ title, onClose, children }: BottomSheetProps) {
         aria-hidden="true"
       />
 
-      <section className="relative z-10 w-full max-w-md overflow-hidden rounded-t-[32px] border border-white/10 bg-[#151922] shadow-2xl">
+      <section className="relative z-10 w-full max-w-md overflow-hidden rounded-t-[32px] border border-[#c6ff00]/15 bg-[#11152c] shadow-2xl">
         <div className="mx-auto mt-3 h-1.5 w-12 rounded-full bg-white/15" />
 
         <div className="flex items-center justify-between px-5 pb-3 pt-4">
@@ -485,23 +485,25 @@ export default function ConnectPage() {
         onReady={() => setTelegramScriptLoaded(true)}
       />
 
-      <main className="min-h-screen bg-[#0b111c] px-4 py-5 text-[15px] text-white">
+      <main className="min-h-screen bg-[#060a20] px-4 py-5 text-[15px] text-white">
         <div className="mx-auto max-w-md space-y-4">
-          <section className="rounded-[28px] border border-white/10 bg-white/[0.04] p-5 shadow-2xl">
+          <section className="overflow-hidden rounded-[28px] border border-[#c6ff00]/20 bg-gradient-to-br from-[#171e3c] to-[#0d122c] p-5 shadow-2xl">
             <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-xs font-medium text-white/45">Cicada PROVPN</p>
-                <h1 className="mt-1 text-2xl font-extrabold tracking-tight">Подключение</h1>
+              <div className="flex min-w-0 items-center gap-3">
+                <img src="/300vpn-logo.png" alt="" className="h-16 w-16 shrink-0 rounded-2xl object-cover" />
+                <div>
+                  <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#c6ff00]">300VPN</p>
+                  <h1 className="mt-1 text-2xl font-extrabold tracking-tight">Подключение</h1>
+                </div>
               </div>
 
-              <div className="rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-bold text-emerald-300">
-                Mini App ✅
+              <div className="rounded-full border border-[#c6ff00]/20 bg-[#c6ff00]/10 px-3 py-1 text-[11px] font-bold text-[#d9ff65]">
+                Кабинет
               </div>
             </div>
 
             <p className="mt-4 text-sm leading-6 text-white/65">
-              Управляйте подключением, копируйте персональные ссылки и выбирайте
-              режим VPN прямо внутри Telegram.
+              Ваш VPN всегда под рукой. Выбирайте режим, добавляйте подписку и подключайтесь.
             </p>
           </section>
 
@@ -549,7 +551,7 @@ export default function ConnectPage() {
                         ? formatRemaining(user.trial_remaining_seconds)
                         : user.access_status === "paid"
                           ? "Навсегда"
-                          : "0 ч."}
+                          : "—"}
                     </p>
                   </div>
                 </div>
@@ -559,26 +561,27 @@ export default function ConnectPage() {
                     <div className="rounded-2xl border border-red-500/20 bg-red-500/[0.08] p-4">
                       <p className="font-bold text-red-200">Доступ не активен</p>
                       <p className="mt-2 text-sm leading-6 text-red-100/75">
-                        Тестовый период завершён или доступ заблокирован. Чтобы продолжить
-                        пользоваться VPN, активируйте Premium.
+                        {user.access_status === "banned"
+                          ? "Доступ заблокирован. Напишите в поддержку, чтобы уточнить причину."
+                          : "Активируйте доступ в боте, чтобы получить персональные ссылки."}
                       </p>
                     </div>
 
-                    <div className="rounded-2xl border border-emerald-400/25 bg-emerald-500/[0.10] p-4 shadow-lg shadow-emerald-500/10">
-                      <p className="text-sm font-extrabold text-emerald-200">
-                        💎 Premium навсегда
+                    <div className="rounded-2xl border border-[#c6ff00]/25 bg-[#c6ff00]/[0.07] p-4 shadow-lg shadow-black/10">
+                      <p className="text-sm font-extrabold text-[#d9ff65]">
+                        🚜 Доступ навсегда
                       </p>
 
                       <p className="mt-2 text-sm leading-6 text-emerald-50/85">
-                        Оплата один раз. Доступ навсегда. После оплаты вернитесь сюда и
-                        обновите Mini App — ссылки GLOBAL и STEADY появятся автоматически.
+                        Один платёж — два режима подключения. После оплаты вернитесь сюда и
+                        обновите кабинет, чтобы получить ссылки GLOBAL и STEADY.
                       </p>
 
                       <button
                         onClick={() => openTelegramUrl(PREMIUM_BOT_LINK)}
-                        className="mt-4 flex w-full items-center justify-center rounded-2xl bg-emerald-600 px-4 py-4 text-center text-sm font-extrabold text-white shadow-lg shadow-emerald-600/25 transition hover:bg-emerald-500 active:scale-[0.98]"
+                        className="mt-4 flex w-full items-center justify-center rounded-2xl bg-[#c6ff00] px-4 py-4 text-center text-sm font-extrabold text-[#0b1020] shadow-lg shadow-[#c6ff00]/10 transition hover:bg-[#d9ff65] active:scale-[0.98]"
                       >
-                        💎 Купить Premium навсегда за 490₽
+                        Купить доступ за 300 ₽
                       </button>
 
                       <button
@@ -599,10 +602,10 @@ export default function ConnectPage() {
                   <button
                     disabled={!globalLink || !data?.can_use_vpn}
                     onClick={() => copyLink(globalLink)}
-                    className="w-full rounded-2xl bg-emerald-600 px-4 py-4 text-left font-extrabold shadow-lg transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:opacity-55"
+                    className="w-full rounded-2xl bg-[#c6ff00] px-4 py-4 text-left font-extrabold text-[#0b1020] shadow-lg transition hover:bg-[#d9ff65] disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-white disabled:opacity-55"
                   >
                     ⬛ GLOBAL MODE
-                    <span className="block pt-1 text-xs font-normal text-white/75">
+                    <span className="block pt-1 text-xs font-normal opacity-75">
                       {copiedMode === "black_vless"
                         ? "Ссылка скопирована ✅"
                         : "Скопировать персональную ссылку"}
@@ -684,7 +687,7 @@ export default function ConnectPage() {
           )}
 
           <p className="pb-4 text-center text-xs text-white/35">
-            PROVPN Cicada · secure subscription cabinet
+            🚜 300VPN · ваш VPN в Telegram
           </p>
         </div>
       </main>
